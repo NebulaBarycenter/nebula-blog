@@ -1046,4 +1046,4 @@ FILE* pipe = _popen(programName, "w");
 
 虽然复赛没有出理想的成绩，但是借此机会来到了华为的欧洲小镇，坐着小火车感受了这一带的风景与氛围，在夕阳之下躺在广阔的草地上打滚，和华为工程师一起共进晚宴，探讨行业前沿信息……参赛体验十分不错，非常感谢华为光产品线提供的这次机会，明年再做追光者！
 
-::github{repo="WJD1005/HUAWEI-ControlRush2023"}
+::github{repo="NebulaBarycenter/HUAWEI-ControlRush2023"}

@@ -25,7 +25,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "GitHub",
 			icon: "fa7-brands:github",
-			url: "https://github.com/WJD1005",
+			url: "https://github.com/NebulaBarycenter",
 			showName: false,
 		},
 		{

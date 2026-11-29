@@ -67,7 +67,7 @@ pnpm config get registry
 可以先挑一个喜欢的主题，我这里选择 [Firefly](https://github.com/CuteLeaf/Firefly)，直接在仓库页面 Fork 到自己仓库，然后克隆到本地：
 
 ```bash
-git clone git@github.com:WJD1005/Firefly.git
+git clone git@github.com:NebulaBarycenter/Firefly.git
 cd Firefly
 ```
 

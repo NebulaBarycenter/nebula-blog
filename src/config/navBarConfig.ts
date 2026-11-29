@@ -105,7 +105,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 	children: [
 	// 		{
 	// 			name: "GitHub",
-	// 			url: "https://github.com/WJD1005",
+	// 			url: "https://github.com/NebulaBarycenter",
 	// 			external: true,
 	// 			icon: "fa7-brands:github",
 	// 		},

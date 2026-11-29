@@ -163,4 +163,4 @@ if collision_area_right_boundary_angle < bot_1_relative_velocity_angle < collisi
 
 总的来说，参赛体验十分不错，明年再战！
 
-::github{repo=WJD1005/HUAWEI-CodeCraft2023}
+::github{repo=NebulaBarycenter/HUAWEI-CodeCraft2023}
