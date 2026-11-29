@@ -48,7 +48,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "星云浩瀚，质心唯一",
 
 	// 站点 URL
-	site_url: "https://neb.kdns.fr",
+	site_url: "https://neb.dpdns.org",
 
 	// 站点描述
 	description:
