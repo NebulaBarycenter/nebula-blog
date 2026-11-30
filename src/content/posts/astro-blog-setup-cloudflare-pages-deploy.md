@@ -16,30 +16,32 @@ slug: astro-blog-setup-cloudflare-pages-deploy
 
 迁到 Cloudflare Pages，是因为它比 GitHub Pages 专业一点。GitHub Pages 本质上是帮你把仓库里的静态文件部署成一个网站，功能到此为止；而 Cloudflare Pages 是一个正经的托管平台，即使是白嫖的免费计划，也能同时部署很多服务，统一部署、统一管理。连接 Git 仓库后自动构建部署，推上去就完事，体验很丝滑，还提供丰富的管理、监测和安全功能。
 
-## 安装 Node.js 与配置
+## 开发环境配置
 
-首先配置开发环境，我使用的是 [Fedora 系统](/posts/fedora-setup-config-troubleshooting/)，安装 Node.js 并设置 npm 全局目录：
+首先配置开发环境，我使用的是 [Fedora 系统](/posts/fedora-setup-config-troubleshooting/)。使用 fnm 管理 Node.js，先安装 fnm：
 
 ```bash
-sudo dnf install nodejs
-mkdir ~/.npm-global
-npm config set prefix '~/.npm-global'
+curl -o- https://fnm.vercel.app/install | bash
 ```
 
-在 `~/.bashrc` 中增加环境变量：
+无法连接可使用镜像：
 
 ```bash
-if [[ ":$PATH:" != *":$HOME/.npm-global/bin:"* ]]; then
-    export PATH="$HOME/.npm-global/bin:$PATH"
-fi
+curl -fsSL https://www.fnmnode.com/install.sh | bash
 ```
 
-激活与验证：
+重启终端或运行 `source ~/.bashrc` 来重新加载 Shell，验证 fnm 是否可用：
 
 ```bash
-source ~/.bashrc
-echo $PATH | tr ':' '\n' | grep npm-global
-npm config get prefix
+fnm --version
+```
+
+使用 fnm 安装 Node.js v26 并验证：
+
+```bash
+fnm install 26
+node -v
+npm -v
 ```
 
 npm 换源：
@@ -51,30 +53,30 @@ npm config set registry https://registry.npmmirror.com
 用 Corepack 管理 pnpm：
 
 ```bash
-sudo corepack enable
-corepack prepare pnpm@latest --activate
+npm install -g corepack  # Node.js v25 及之后版本不自带 Corepack
+corepack enable pnpm
+pnpm -v
 ```
 
 pnpm 换源：
 
 ```bash
 pnpm config set registry https://registry.npmmirror.com
-pnpm config get registry
 ```
 
 ## 本地开发部署
 
-可以先挑一个喜欢的主题，我这里选择 [Firefly](https://github.com/CuteLeaf/Firefly)，直接在仓库页面 Fork 到自己仓库，然后克隆到本地：
+可以先挑一个喜欢的主题，我这里选择 [Firefly](https://github.com/CuteLeaf/Firefly)。将项目仓库克隆到本地并自己新建一个空的 GitHub 仓库（直接先 Fork 再克隆也行，但是 Fork 仓库会有一些限制）：
 
 ```bash
-git clone git@github.com:NebulaBarycenter/Firefly.git
+git clone https://github.com/Cuteleaf/Firefly.git
 cd Firefly
 ```
 
-为了便于维护，这里保持 `master` 分支只同步上游仓库，把所有个性化修改在另一个分支（如 `custom`）上提交，保持 `master` 分支的纯净。这样做可以把追上游更新和建立自己的博客两件事在 Git 历史上分开，未来可以有选择的合并或部分回滚到上游仓库默认状态，便于长期维护和跟随更新。先创建并切换到 `custom` 分支：
+修改远程仓库 URL 为自己新建的仓库：
 
 ```bash
-git switch -c custom
+git remote set-url origin git@github.com:NebulaBarycenter/nebula-blog.git
 ```
 
 安装依赖：
@@ -91,10 +93,10 @@ pnpm dev
 
 浏览器打开 `http://localhost:4321` 即可，可以开始配置自己的博客和写文章了，一边进行自己的自定义配置和换图片、换图标等，一边清理不需要的资源。
 
-完成以后，提交并 push 到 GitHub 仓库，第一次 push 时远端仓库还没有这个分支，需要使用：
+完成以后，提交并 push 到 GitHub 仓库，第一次 push 需要使用：
 
 ```bash
-git push --set-upstream origin custom
+git push -u origin master
 ```
 
 ## Cloudflare Pages 部署
