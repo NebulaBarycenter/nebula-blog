@@ -45,21 +45,22 @@ swapon --show
 zramctl
 ```
 
-## 包管理与镜像源
+## 包管理与软件源
 
-### 使用优先级
+### 包管理器
 
-作为一个强迫症晚期患者，用好包管理器是第一件事，能用包管理器装尽量用包管理器装，包管理器没有的尽量少装。基于此，我的软件安装优先级从高到低排列如下：
+作为一个强迫症晚期患者，用好包管理器是第一件事，能用包管理器装尽量用包管理器装，包管理器没有的尽量少装。对于安装软件工具，常用的包管理器有：
 
-- DNF（最高优先级）：Fedora 原生包管理器，直接与系统深度集成，依赖由 `dnf` 统一管理。安全稳定，最适合内核、驱动、开发工具及对系统集成度要求高的软件。
-- Fedora Flatpak（中等优先级）：由 Fedora 官方从 RPM 重新打包。默认优先级高于 Flathub。适合官方提供且对沙箱隔离要求不苛刻的桌面应用。
-- Flathub Flatpak（较低优先级）：社区维护的第三方源，应用最全，兼容性好。适合 Fedora 官方仓库没有或版本太旧的桌面应用，尤其是闭源软件。
+- DNF：Fedora 原生包管理器，直接与系统深度集成，依赖由 `dnf` 统一管理。安全稳定，最适合内核、驱动、开发工具及对系统集成度要求高的软件。
+- Flatpak：适合功能边界清晰、相对自给自足的桌面应用，沙盒隔离更干净。Flatpak 常见有两个源：Fedora Flatpak 由 Fedora 从 RPM 重新打包；Flathub 应用更全、更新更快，通常优先选 Flathub 源。
 
-如果包管理器未收录，就只能采用脱离包管理的妥协方案，比如解压包与 AppImage。这两者均无法实现自动更新，由于完全依赖手动管理，这类方案仅适合应急使用。同理，直接下载离线的 `.rpm` 单体包也属于这种情况。虽然它的安装过程依然交由底层的 `dnf` 处理，但因为它没有绑定软件源，同样无法自动更新。
+如果包管理器未收录，就只能采用脱离包管理的妥协方案，比如解压包与 AppImage。这两者均无法实现自动更新，由于完全依赖手动管理，这类方案仅作为下策。同理，直接下载离线的 `.rpm` 单体包也属于这种情况，虽然它的安装过程依然交由底层的 `dnf` 处理，但因为它没有绑定软件源，同样无法自动更新。
 
-### Fedora 镜像源配置
+### Fedora 软件源
 
 > [Fedora - USTC Mirror Help](https://mirrors.ustc.edu.cn/help/fedora.html)
+
+Fedora 官方仓库默认使用 metalink 给出推荐的镜像列表并选择合适的镜像，通常情况下并不需要手动换源。若因网络环境无法使用 metalink 获取镜像源或有特殊需求，才手动指定镜像源：
 
 ```bash
 sudo dnf config-manager setopt \
@@ -71,12 +72,19 @@ sudo dnf clean all
 sudo dnf makecache
 ```
 
-### RPM Fusion 镜像源配置
+### RPM Fusion 软件源
 
 > [RPM Fusion - USTC Mirror Help](https://mirrors.ustc.edu.cn/help/rpmfusion.html)
 
+先启用 RPM Fusion 软件源：
+
 ```bash
 sudo dnf install https://mirrors.ustc.edu.cn/rpmfusion/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.ustc.edu.cn/rpmfusion/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+```
+
+RPM Fusion 同样使用 metalink 机制，通常情况下并不需要手动换源。若需要手动指定镜像源可使用：
+
+```bash
 sudo sed -e 's|^metalink=|#metalink=|g' \
          -e 's|^#baseurl=http://download1.rpmfusion.org|baseurl=https://mirrors.ustc.edu.cn/rpmfusion|g' \
          -i.bak \
@@ -85,9 +93,11 @@ sudo dnf clean all
 sudo dnf makecache
 ```
 
-### Flathub 镜像源配置
+### Flathub 软件源
 
 > [Flathub 缓存 - USTC Mirror Help](https://mirrors.ustc.edu.cn/help/flathub.html)
+
+先添加 Flathub 软件源，再修改配置为镜像源加速：
 
 ```bash
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
