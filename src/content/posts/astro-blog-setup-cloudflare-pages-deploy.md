@@ -2,7 +2,7 @@
 title: Astro 博客搭建与 Cloudflare Pages 部署
 published: 2026-10-24
 description: '记录使用 Astro 框架搭建个人博客，并部署至 Cloudflare Pages 的完整流程。涵盖 Node.js/pnpm 本地环境配置、Git 分支管理策略、Cloudflare Pages 自动构建避坑，以及自定义域名托管与防索引配置。'
-image: 'https://res.cloudinary.com/rhc7o5mz/image/upload/blog/posts/astro-blog-setup-cloudflare-pages-deploy/cover.avif'
+image: 'https://bed.neb.dpdns.org/file/blog/posts/astro-blog-setup-cloudflare-pages-deploy/cover.avif'
 tags: [Astro, Cloudflare Pages, 博客搭建, 静态站点, 网站部署]
 category: '博客'
 slug: astro-blog-setup-cloudflare-pages-deploy

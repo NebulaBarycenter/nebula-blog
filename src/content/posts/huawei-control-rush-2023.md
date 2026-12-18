@@ -2,7 +2,7 @@
 title: 2023 华为嵌入式软件大赛复盘
 published: 2023-07-07
 description: '设计一套算法对光纤部署进行优化，主要解决在光网络中如何在满足多种约束的情况下（放大器约束、通道约束等）合理分配业务传输路径与选择通道，以及扩容光网络时如何合理安排使成本最小。'
-image: 'https://res.cloudinary.com/rhc7o5mz/image/upload/blog/posts/huawei-control-rush-2023/cover.avif'
+image: 'https://bed.neb.dpdns.org/file/blog/posts/huawei-control-rush-2023/cover.avif'
 tags: [华为, 嵌入式, 算法, 比赛]
 category: '比赛复盘'
 slug: huawei-control-rush-2023

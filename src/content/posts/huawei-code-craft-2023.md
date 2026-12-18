@@ -2,7 +2,7 @@
 title: 2023 华为软件精英挑战赛复盘
 published: 2023-05-05
 description: '选手程序操控 4 个机器人执行前进、后退、旋转、购买、出售等动作来完成物品递送任务，同时赚取差价获得利润。在运行结束时，选手拥有的资金数即为最终分数，所获得的资金越高越好。'
-image: 'https://res.cloudinary.com/rhc7o5mz/image/upload/blog/posts/huawei-code-craft-2023/cover.avif'
+image: 'https://bed.neb.dpdns.org/file/blog/posts/huawei-code-craft-2023/cover.avif'
 tags: [华为, 软件, 算法, 比赛]
 category: '比赛复盘'
 slug: huawei-code-craft-2023

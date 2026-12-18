@@ -2,7 +2,7 @@
 title: 猫耳朵
 published: 2023-05-01
 description: '太阳完全下沉到了城市的另一边，污血色的晚霞像是天空红肿的伤口，慢慢化作紫绀色，像是黄昏的尸斑。'
-image: 'https://res.cloudinary.com/rhc7o5mz/image/upload/blog/posts/cat-ears/cover.avif'
+image: 'https://bed.neb.dpdns.org/file/blog/posts/cat-ears/cover.avif'
 tags: [故事, 猫娘]
 category: 短篇故事
 slug: cat-ears

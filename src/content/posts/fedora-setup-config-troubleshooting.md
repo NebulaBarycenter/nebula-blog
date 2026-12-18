@@ -2,7 +2,7 @@
 title: Fedora 折腾记录：安装、配置与常见问题解决
 published: 2026-10-21
 description: '记录 Fedora 44 KDE 从安装到日常可用的配置全过程。涵盖系统安装与国内镜像源配置，NVIDIA 驱动、fcitx5-rime 输入法、Steam 与 Watt Toolkit 等软件的安装与配置，以及 Firefox/Chromium 视频硬解与其他常见问题解决。'
-image: 'https://res.cloudinary.com/rhc7o5mz/image/upload/blog/posts/fedora-setup-config-troubleshooting/cover.avif'
+image: 'https://bed.neb.dpdns.org/file/blog/posts/fedora-setup-config-troubleshooting/cover.avif'
 tags: [Linux, Fedora, KDE, NVIDIA, 视频硬解, 踩坑记录]
 category: 'Linux'
 slug: fedora-setup-config-troubleshooting
