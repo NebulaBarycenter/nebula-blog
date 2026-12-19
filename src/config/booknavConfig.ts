@@ -75,6 +75,19 @@ export const booknavConfig: BooknavGroup[] = [
 				icon: "https://cloudinary.com/favicon.ico",
 				weight: 5,
 			},
+			{
+				title: "CloudFlare ImgBed",
+				url: "https://cfbed.sanyue.de/",
+				desc: "CloudFlare ImgBed 文档",
+				icon: "https://cfbed.sanyue.de/favicon.ico",
+				weight: 4,
+			},
+			{
+				title: "InfiniCLOUD",
+				url: "https://infini-cloud.net/en/index.html",
+				desc: "支持 WebDAV 的日本网盘",
+				weight: 3,
+			},
 		],
 	},
 	// {
