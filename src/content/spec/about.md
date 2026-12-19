@@ -1,6 +1,6 @@
 # 关于我 / About Me
 
-你好！我是**星云质心**。
+你好！我是 **星云质心**。
 
 一片散落的、模糊的、看不清边界的星云，和一个在这片模糊里唯一确定的点。
 
@@ -10,7 +10,7 @@
 
 ## 🧑‍🚀 关于博主
 
-这具碳基躯壳的日常，是敲击代码、解构逻辑，以及和无尽的 Bug 作斗争。
+这个碳基小模型的日常，是敲击代码、解构逻辑，以及和无尽的 Bug 作斗争。
 
 习惯了用理性的框架去理解世界，我可能不太擅长现实中的寒暄。物理层面的我或许平平无奇，但在精神世界里，偶尔也会为了一首诗或一片夕阳而感性。
 
@@ -26,6 +26,10 @@
 
 ::github{repo="CuteLeaf/Firefly"}
 
+### 图片与文件托管
+
+::github{repo="MarSeventh/CloudFlare-ImgBed"}
+
 ### 基础设施
 
 <div style="display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: baseline; margin-top: 15px;">
@@ -35,8 +39,8 @@
   <span>免费、极速的全球部署与 CDN</span>
   <a href="https://weavatar.com" target="_blank" style="font-weight: bold; text-decoration: none;">WeAvatar</a> 
   <span>头像服务</span>
-  <a href="https://cloudinary.com" target="_blank" style="font-weight: bold; text-decoration: none;">Cloudinary</a> 
-  <span>图片存储与分发</span>
+  <a href="https://infini-cloud.net/en/index.html" target="_blank" style="font-weight: bold; text-decoration: none;">InfiniCLOUD</a> 
+  <span>图片等资源存储后端</span>
 </div>
 
 
